@@ -472,3 +472,6 @@ profile, then quit and reopen Buzz.
 - 10 attachments per message. Paste long text as a file.
 - A canvas holds up to 256 KiB.
 - Agents only see conversations they're in.
+- Interface language: this build shows most of the interface in Icelandic when
+  the system language is Icelandic. Anything not yet translated, including many
+  error messages, stays in English. There is no language setting in the app yet.

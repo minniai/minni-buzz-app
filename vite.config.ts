@@ -7,6 +7,7 @@ import react from "@vitejs/plugin-react";
 import { diffHighlighterAliases } from "./scripts/diff-highlighter-aliases.mjs";
 import { worktreePort } from "./scripts/worktree-port.mjs";
 import { captureBuildIdentity } from "./scripts/build-identity.mjs";
+import { minniI18n } from "./scripts/minni-i18n/vite-plugin.mjs"; // minni fork
 import {
   parseCommunityAliases,
   relayOrigin,
@@ -188,7 +189,7 @@ export default defineConfig(async ({ command, mode }) => {
     ),
     process.env.BUZZ_DEFAULT_COMMUNITY_URL ?? "",
   );
-  const plugins: PluginOption[] = [react()];
+  const plugins: PluginOption[] = [minniI18n(), react()]; // minni fork: minniI18n
   if (command === "serve")
     plugins.push(
       (await import("./scripts/developer-settings.ts")).developerSettingsPlugin(
