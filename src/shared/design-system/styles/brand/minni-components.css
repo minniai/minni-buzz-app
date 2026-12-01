@@ -44,6 +44,12 @@
   color: var(--text-standard);
   white-space: nowrap;
 }
+/* On macOS upstream uses this same pseudo-element as the window-button spacer.
+   Keep that clearance as a margin so the wordmark starts after the buttons. */
+.shell-header-mac .shell-history::before {
+  width: auto;
+  margin-inline-start: calc(var(--space-16) + var(--space-4));
+}
 :root[data-color-mode="dark"] .shell-history::before {
   background-image: url("/minni-mark-on-ink.svg");
 }
