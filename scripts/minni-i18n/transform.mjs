@@ -276,7 +276,10 @@ export function transformSource(path, source) {
     const lead = text.startsWith(" ") ? '{" "}' : "";
     const trail = text.endsWith(" ") ? '{" "}' : "";
     if (values.length === 0) {
-      replace(start, end, `${lead}{${callText(T, message, ")")}}${trail}`);
+      // One expression, so the result stays a single text node as upstream's.
+      const before = text.startsWith(" ") ? '" " + ' : "";
+      const after = text.endsWith(" ") ? ' + " "' : "";
+      replace(start, end, `{${before}${callText(T, message, ")")}${after}}`);
       return true;
     }
     let cursor = start;

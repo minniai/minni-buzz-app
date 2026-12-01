@@ -12,7 +12,7 @@ const body = (source, path = "a.tsx") =>
 describe("JSX", () => {
   it("rewrites text and keeps significant spaces", () => {
     expect(body("const a = <p> Hello world </p>;")).toBe(
-      'const a = <p>{" "}{__minniT("Hello world")}{" "}</p>;',
+      'const a = <p>{" " + __minniT("Hello world") + " "}</p>;',
     );
   });
 

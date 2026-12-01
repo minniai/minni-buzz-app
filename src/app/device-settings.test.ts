@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from "vitest";
+import { DEFAULT_ACCENT } from "../shared/theme/accent";
 import { createAppearance } from "../shared/theme/service";
 import { deviceSettings } from "./device-settings";
 
@@ -24,7 +25,7 @@ it("offers appearance and the message and agent preferences, and nothing else", 
   ).toEqual([
     { key: "appearance.mode", value: "system", saved: true },
     { key: "appearance.interface_size", value: 100, saved: true },
-    { key: "appearance.accent", value: "citrus", saved: true },
+    { key: "appearance.accent", value: DEFAULT_ACCENT, saved: true },
     { key: "appearance.vibe", value: "low", saved: true },
     { key: "conversations.message_density", value: "default", saved: true },
     { key: "conversations.thread_placement", value: "inline", saved: true },
@@ -88,7 +89,7 @@ it("refuses an accent's legacy alias rather than mapping it", () => {
     expect(() => set(settings, "appearance.accent", value)).toThrow(
       /appearance.accent takes/,
     );
-  expect(appearance.snapshot().accent).toBe("citrus");
+  expect(appearance.snapshot().accent).toBe(DEFAULT_ACCENT);
   appearance.dispose();
 });
 

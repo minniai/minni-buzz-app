@@ -142,16 +142,6 @@
 .dark {
   --surface-message-highlight: var(--accent-6);
 }
-/* Chillin' (touch) own bubbles sit one step above the received tint. Same
-   selectors as the upstream vibe owners in tokens.css, so this later rule
-   wins without raising specificity. Buzzin' (high) keeps its strong fill. */
-:root[data-color-level="touch"],
-[data-color-level="touch"] .light,
-:root[data-color-level="touch"][data-color-mode="dark"],
-[data-color-level="touch"] .dark {
-  --surface-message-own: var(--accent-5);
-}
-
 /* Elevation and texture are re-declared per mode upstream, so the overlay
    matches both owners. */
 :root,
@@ -160,4 +150,14 @@
   --shadow-panel: 0 0 0 1px var(--border-standard);
   /* No pattern on the shell: the dots resolve to the shell itself. */
   --texture-dots-color: var(--bg-app);
+}
+
+/* Chillin' (touch) own bubbles sit one step above the received tint. Same
+   selectors as the upstream vibe owners in tokens.css, so this later rule
+   wins without raising specificity. Buzzin' (high) keeps its strong fill. */
+:root[data-color-level="touch"],
+[data-color-level="touch"] .light,
+:root[data-color-level="touch"][data-color-mode="dark"],
+[data-color-level="touch"] .dark {
+  --surface-message-own: var(--accent-5);
 }
