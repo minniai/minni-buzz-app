@@ -270,8 +270,11 @@ separate decision with its own cost; the research report in AKB tiers them.
   `buzz://`, updater key and endpoint. The identifier is hard-coded in Rust in
   three places. Changing it is a pre-release decision that also changes where
   the app stores keys.
-- Icons under `src-tauri/icons/` and `public/`, the onboarding wordmark and its
-  WebGL shader, the share-card mark, and the launch overlay's SMIL timing.
+- The onboarding wordmark and its WebGL shader, the share-card mark, and the
+  launch overlay's SMIL timing. (The app, favicon and touch icons under
+  `src-tauri/icons/` and `public/` are the Minni icon: the ink-ramp mark on
+  `#262626`, as on the Minni website. They are binary files under upstream's
+  names, so an upstream icon change will conflict; keep the fork's.)
 - Upstream's dark neutrals. The overlay rebinds the accent only; the ink ground
   is still Buzz's.
 - The "Buzz" strings in the UI. Upstream has over two hundred across more than
